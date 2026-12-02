@@ -1,5 +1,6 @@
 import { diary } from '../data/diary';
 import { productionShots, storyPhoto } from '../data/products';
+import { asset } from '../lib/asset';
 
 const facts = [
   { b: '17 500 ₽', s: 'первая закупка воска и отдушек' },
@@ -29,7 +30,7 @@ export function Craft() {
 
         <div className="craft__grid">
           <figure className="craft__portrait">
-            <img src={`/photos/${storyPhoto.src}`} alt={storyPhoto.alt} loading="lazy" />
+            <img src={asset(`photos/${storyPhoto.src}`)} alt={storyPhoto.alt} loading="lazy" />
           </figure>
 
           <div className="craft__text">
@@ -61,7 +62,7 @@ export function Craft() {
         <div className="craft__bottom">
           <div className="craft__shots">
             {productionShots.map((s) => (
-              <img key={s.src} src={`/photos/${s.src}`} alt={s.alt} loading="lazy" />
+              <img key={s.src} src={asset(`photos/${s.src}`)} alt={s.alt} loading="lazy" />
             ))}
           </div>
           <figure className="craft__quote">

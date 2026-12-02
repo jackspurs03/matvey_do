@@ -2,6 +2,7 @@ import { aromaById } from '../data/aromas';
 import { orderFor, orderLink } from '../data/links';
 import { products, type Product } from '../data/products';
 import { Brush, BrushMark, variantFor } from './Brush';
+import { asset } from '../lib/asset';
 
 function ProductCard({ p }: { p: Product }) {
   const names = p.aromas.map((id) => aromaById[id]?.name ?? id);
@@ -15,7 +16,7 @@ function ProductCard({ p }: { p: Product }) {
     <article className={`card ${p.status === 'sold' ? 'is-sold' : ''} ${p.color ? 'card--color' : ''}`}>
       <div className="card__media">
         <Brush variant={variantFor(p.id)} className="card__wash" filter="a" weight={190} />
-        <img className="card__photo" src={`/photos/${p.photo}`} alt={`${p.name}, ${p.volume}`} loading="lazy" />
+        <img className="card__photo" src={asset(`photos/${p.photo}`)} alt={`${p.name}, ${p.volume}`} loading="lazy" />
         <div className="card__swatch">
           <BrushMark variant={variantFor(p.id)} />
         </div>

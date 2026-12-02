@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { aromas, type Aroma } from '../data/aromas';
 import { readable } from './Brush';
 import { IconPlus } from './Icons';
+import { asset } from '../lib/asset';
 
 const NOTE_LABELS = ['Верхние ноты', 'Средние ноты', 'Базовые ноты'] as const;
 
@@ -17,7 +18,7 @@ function Panel({ a }: { a: Aroma }) {
   return (
     <div className="aroma__panel">
       <div className="aroma__bg">
-        <img src={`/photos/${a.bg}`} alt="" aria-hidden="true" loading="lazy" />
+        <img src={asset(`photos/${a.bg}`)} alt="" aria-hidden="true" loading="lazy" />
       </div>
       <div className="aroma__notes">
         {a.notes ? (

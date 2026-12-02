@@ -1,6 +1,7 @@
 import { drop } from '../data/products';
 import { channel } from '../data/links';
 import { Brush } from './Brush';
+import { asset } from '../lib/asset';
 
 export function Drops() {
   return (
@@ -35,7 +36,7 @@ export function Drops() {
             {drop.items.map((it) => (
               <figure className="drop__item" key={it.photo} style={{ ['--accent' as string]: it.color }}>
                 <div className="drop__img">
-                  <img src={`/photos/${it.photo}`} alt={`Неваляшка — ${it.name}`} loading="lazy" />
+                  <img src={asset(`photos/${it.photo}`)} alt={`Неваляшка — ${it.name}`} loading="lazy" />
                 </div>
                 <figcaption>
                   <span className="drop__chip" />

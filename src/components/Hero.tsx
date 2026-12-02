@@ -1,5 +1,6 @@
 import { IconTruck } from './Icons';
 import { orderLink } from '../data/links';
+import { asset } from '../lib/asset';
 
 export function Hero() {
   return (
@@ -12,9 +13,9 @@ export function Hero() {
           loop
           playsInline
           preload="auto"
-          poster="/video/hero-poster.jpg"
+          poster={asset('video/hero-poster.jpg')}
         >
-          <source src="/video/hero.mp4" type="video/mp4" />
+          <source src={asset('video/hero.mp4')} type="video/mp4" />
         </video>
       </div>
 

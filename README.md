@@ -14,6 +14,21 @@ npm run build    # сборка в dist/
 npm run preview  # предпросмотр сборки
 ```
 
+## Деплой на GitHub Pages
+
+Сайт публикуется автоматически: `.github/workflows/deploy.yml` собирает проект и выкладывает `dist/`
+при каждом пуше в `main`. Адрес: https://jackspurs03.github.io/matvey_do/
+
+Один раз в настройках репозитория нужно включить Pages:
+
+1. GitHub → репозиторий → **Settings → Pages**.
+2. **Build and deployment → Source**: выбрать **GitHub Actions**.
+3. Запустить workflow: **Actions → Deploy to GitHub Pages → Run workflow** (или просто запушить в `main`).
+
+`base` в `vite.config.ts` — `/matvey_do/`. Пути к фото и видео в компонентах строятся через
+`asset()` из `src/lib/asset.ts`, поэтому при смене адреса (например, на свой домен) достаточно
+поменять `base` — остальное подхватится автоматически.
+
 ## Структура
 
 ```
